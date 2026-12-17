@@ -379,3 +379,67 @@ powershell -ExecutionPolicy Bypass -File scripts/check-system.ps1
 ```
 
 Database credentials are intended for local development only.
+
+## Final Testing Results
+
+Testing date: December 17, 2026
+
+### Automated Unit Tests
+
+| Test Class | Tests |
+|---|---:|
+| VacationBalanceTest | 5 |
+| KazakhstanHolidayServiceTest | 7 |
+| EventSerializationTest | 5 |
+| Total | 17 |
+
+Run all tests:
+
+    .\mvnw.cmd verify
+
+### Concurrent Load Testing
+
+Environment: local machine.
+Concurrent workers: 5.
+Total HTTP GET requests: 100.
+Successful requests: 100.
+Failed requests: 0.
+Success rate: 100%.
+Average response time: 26.58 ms.
+
+| Endpoint | Requests | Average (ms) | Min (ms) | Max (ms) |
+|---|---:|---:|---:|---:|
+| Employees | 20 | 19.90 | 8 | 158 |
+| Applications | 20 | 18.55 | 6 | 202 |
+| Balances | 20 | 51.75 | 31 | 250 |
+| Calendar | 20 | 22.35 | 8 | 184 |
+| Notifications | 20 | 20.35 | 8 | 154 |
+
+### Distributed System Verification
+
+- Kafka broker failure and recovery: passed.
+- Kafka controller leader election: passed.
+- Event processing with one unavailable broker: passed.
+- Concurrent vacation requests: passed.
+- Insufficient balance rejection: passed.
+- Reservation compensation: passed.
+- Manager and CEO approval workflow: passed.
+- Calendar and notification synchronization: passed.
+
+### Testing Limitations
+
+The load test represents a small local workload,
+not production-scale performance.
+
+Unit tests verify balance calculations, holiday
+calculations and JSON encoding.
+
+Distributed workflows were verified through
+manual end-to-end testing.
+
+### Optional Demo Data
+
+For an empty database, after starting all services:
+
+    powershell -ExecutionPolicy Bypass -File scripts/seed-employees.ps1
+

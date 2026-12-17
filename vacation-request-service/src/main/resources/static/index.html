@@ -1,0 +1,599 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101110">
+
+    <title>break. | Let Me Have Some Break</title>
+
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="#dashboard"
+       data-page="dashboard">
+        break<span>.</span>
+    </a>
+
+    <nav class="navigation">
+
+        <button class="nav-item active"
+                data-page="dashboard">
+            Overview
+        </button>
+
+        <button class="nav-item"
+                data-page="vacations">
+            My time off
+        </button>
+
+        <button class="nav-item"
+                data-page="approvals">
+            Approvals
+            <span id="approval-count"
+                  class="nav-count"></span>
+        </button>
+
+        <button class="nav-item"
+                data-page="calendar">
+            Calendar
+        </button>
+
+        <button class="nav-item"
+                data-page="employees">
+            People
+        </button>
+
+    </nav>
+
+    <div class="header-actions">
+
+        <button id="notification-button"
+                class="icon-button"
+                data-page="notifications"
+                aria-label="Notifications">
+
+            <svg width="21" height="21"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+
+                <path d="M18 8a6 6 0 0 0-12 0
+                         c0 7-3 7-3 9h18
+                         c0-2-3-2-3-9"/>
+
+                <path d="M10 21h4"/>
+
+            </svg>
+
+            <span id="notification-count"
+                  class="notification-count"></span>
+
+        </button>
+
+        <div class="profile-switcher">
+
+            <div id="profile-avatar"
+                 class="avatar">JT</div>
+
+            <select id="employee-select"
+                    aria-label="Switch demo user">
+                <option>Loading workspace...</option>
+            </select>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="workspace">
+
+    <div class="workspace-meta">
+
+        <span>
+            PERSONAL WORKSPACE
+            <span class="meta-divider">/</span>
+            <span id="workspace-role">EMPLOYEE</span>
+        </span>
+
+        <span id="system-status"
+              class="system-status">
+
+            <span class="status-dot"></span>
+            Connecting...
+
+        </span>
+
+    </div>
+
+    <section id="page-dashboard"
+             class="page active">
+
+        <div class="hero">
+
+            <div>
+
+                <p class="eyebrow">
+                    MAKE TIME FOR YOURSELF.
+                </p>
+
+                <h1>
+                    Work hard.<br>
+                    <span>Rest harder.</span>
+                </h1>
+
+                <p id="welcome-message"
+                   class="hero-description">
+                    Your time belongs to you.
+                </p>
+
+            </div>
+
+            <button class="primary-button"
+                    data-action="request-vacation">
+                <span>+</span>
+                Request vacation
+            </button>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+            <article class="panel balance-panel">
+
+                <div class="panel-heading">
+                    <span>AVAILABLE TIME OFF</span>
+                    <span class="panel-index">01</span>
+                </div>
+
+                <div class="balance-main">
+
+                    <div class="balance-number">
+
+                        <strong id="available-days">--</strong>
+
+                        <span>days</span>
+
+                    </div>
+
+                    <div class="balance-ring"
+                         id="balance-ring">
+
+                        <div class="ring-inner">
+                            <strong id="balance-percent">
+                                0%
+                            </strong>
+                            <small>remaining</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="balance-details">
+
+                    <div>
+                        <span>ACCRUED</span>
+                        <strong id="accrued-days">--</strong>
+                    </div>
+
+                    <div>
+                        <span>USED</span>
+                        <strong id="used-days">--</strong>
+                    </div>
+
+                    <div>
+                        <span>RESERVED</span>
+                        <strong id="reserved-days">--</strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <article class="panel upcoming-panel">
+
+                <div class="panel-heading">
+                    <span>NEXT BREAK</span>
+                    <span class="panel-index">02</span>
+                </div>
+
+                <div id="upcoming-vacation">
+                    <p class="empty-state">
+                        Loading your next break...
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+
+        <section class="activity-section">
+
+            <div class="section-heading">
+
+                <h2>Your activity</h2>
+
+                <button class="text-button"
+                        data-page="notifications">
+                    View all &rarr;
+                </button>
+
+            </div>
+
+            <div id="recent-activity"
+                 class="activity-list"></div>
+
+        </section>
+
+    </section>
+
+    <section id="page-vacations" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <p class="eyebrow">YOUR TIME / 02</p>
+                <h2>My time off<span>.</span></h2>
+                <p>Every break starts with a plan.</p>
+            </div>
+
+            <button class="primary-button"
+                    data-action="request-vacation">
+                + Request vacation
+            </button>
+
+        </div>
+
+        <div id="vacation-list"
+             class="content-list"></div>
+
+    </section>
+
+    <section id="page-approvals" class="page">
+
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">TEAM WORKSPACE / 03</p>
+                <h2>Approvals<span>.</span></h2>
+                <p>Make time for your team.</p>
+            </div>
+        </div>
+
+        <div id="approval-list"
+             class="content-list"></div>
+
+    </section>
+
+    <section id="page-calendar" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <p class="eyebrow">TEAM AVAILABILITY / 04</p>
+                <h2>Company calendar<span>.</span></h2>
+                <p>See when your team is taking a break.</p>
+            </div>
+
+            <div class="month-controls">
+
+                <button id="previous-month"
+                        class="secondary-button"
+                        aria-label="Previous month">
+                    &larr;
+                </button>
+
+                <span id="calendar-month"></span>
+
+                <button id="next-month"
+                        class="secondary-button"
+                        aria-label="Next month">
+                    &rarr;
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="calendar-toolbar">
+
+            <select id="department-filter">
+                <option value="">All departments</option>
+            </select>
+
+            <div class="calendar-legend">
+
+                <span>
+                    <i class="legend-pending"></i>
+                    Pending
+                </span>
+
+                <span>
+                    <i class="legend-manager"></i>
+                    Manager approved
+                </span>
+
+                <span>
+                    <i class="legend-approved"></i>
+                    Approved
+                </span>
+
+                <span>
+                    <i class="legend-rejected"></i>
+                    Rejected
+                </span>
+
+            </div>
+
+        </div>
+
+        <div id="calendar-container"
+             class="calendar-container"></div>
+
+    </section>
+
+    <section id="page-notifications" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <p class="eyebrow">YOUR INBOX / 05</p>
+                <h2>Notifications<span>.</span></h2>
+                <p>Stay in the loop.</p>
+            </div>
+
+            <button id="mark-all-read"
+                    class="secondary-button">
+                Mark all as read
+            </button>
+
+        </div>
+
+        <div id="notification-list"
+             class="content-list"></div>
+
+    </section>
+
+    <section id="page-employees" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <p class="eyebrow">DIRECTORY / 06</p>
+                <h2>People<span>.</span></h2>
+                <p>Good work starts with great people.</p>
+            </div>
+
+            <button id="add-employee-button"
+                    class="primary-button"
+                    data-action="add-employee">
+                + Add employee
+            </button>
+
+        </div>
+
+        <div id="employee-list"
+             class="people-grid"></div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <span>BREAK. &copy; 2026</span>
+
+    <span>
+        BUILT FOR PEOPLE.
+        POWERED BY EVENTS.
+    </span>
+
+    <span>V.1.0 / DEMO</span>
+
+</footer>
+
+<div id="drawer-overlay"
+     class="drawer-overlay"
+     hidden></div>
+
+<aside id="vacation-drawer"
+       class="drawer"
+       aria-label="Request vacation"
+       hidden>
+
+    <div class="drawer-heading">
+
+        <div>
+            <p class="eyebrow">TAKE A BREAK</p>
+            <h2>New request<span>.</span></h2>
+        </div>
+
+        <button class="icon-button"
+                data-action="close-drawer"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <form id="vacation-form">
+
+        <div class="form-balance">
+            <span>AVAILABLE BALANCE</span>
+            <strong id="form-available-days">--</strong>
+            <small>vacation days</small>
+        </div>
+
+        <label for="vacation-start">
+            Start date
+        </label>
+
+        <input id="vacation-start"
+               type="date"
+               required>
+
+        <label for="vacation-days">
+            Vacation days
+        </label>
+
+        <input id="vacation-days"
+               type="number"
+               min="1"
+               max="365"
+               value="5"
+               required>
+
+        <div id="vacation-preview"
+             class="vacation-preview">
+
+            Select a start date to calculate
+            your vacation period.
+
+        </div>
+
+        <label for="vacation-reason">
+            Reason
+        </label>
+
+        <textarea id="vacation-reason"
+                  rows="4"
+                  maxlength="1000"
+                  placeholder="A little time for myself..."></textarea>
+
+        <div class="form-note">
+
+            Public holidays are excluded
+            from vacation days.
+
+            Your request will be sent
+            to the appropriate approver.
+
+        </div>
+
+        <button type="submit"
+                class="primary-button full-width">
+            Submit request &rarr;
+        </button>
+
+    </form>
+
+</aside>
+
+<aside id="employee-drawer"
+       class="drawer"
+       aria-label="Register employee"
+       hidden>
+
+    <div class="drawer-heading">
+
+        <div>
+            <p class="eyebrow">GROW YOUR TEAM</p>
+            <h2>New employee<span>.</span></h2>
+        </div>
+
+        <button class="icon-button"
+                data-action="close-drawer"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <form id="employee-form">
+
+        <label>Full name</label>
+        <input name="fullName" required>
+
+        <label>Email address</label>
+        <input name="email" type="email" required>
+
+        <label>Department</label>
+        <input name="department" required>
+
+        <label>Position</label>
+        <input name="position" required>
+
+        <label>Role</label>
+
+        <select name="role" id="new-employee-role">
+            <option value="EMPLOYEE">Employee</option>
+            <option value="DEPARTMENT_HEAD">
+                Department head
+            </option>
+            <option value="HR">HR</option>
+            <option value="CEO">CEO</option>
+            <option value="FOUNDER">Founder</option>
+        </select>
+
+        <label>Hire date</label>
+        <input name="hireDate" type="date" required>
+
+        <label>Reporting manager</label>
+
+        <select name="managerId"
+                id="new-employee-manager">
+            <option value="">No manager</option>
+        </select>
+
+        <button type="submit"
+                class="primary-button full-width">
+            Register employee &rarr;
+        </button>
+
+    </form>
+
+</aside>
+
+<dialog id="decision-dialog">
+
+    <form id="decision-form">
+
+        <p class="eyebrow">VACATION APPROVAL</p>
+
+        <h2 id="decision-title">Review request.</h2>
+
+        <div id="decision-details"></div>
+
+        <label for="decision-comment">
+            Comment
+        </label>
+
+        <textarea id="decision-comment"
+                  rows="4"
+                  maxlength="1000"></textarea>
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    id="cancel-decision"
+                    class="secondary-button">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    id="confirm-decision"
+                    class="primary-button">
+                Confirm
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<div id="toast-container"
+     class="toast-container"
+     aria-live="polite"></div>
+
+</body>
+</html>

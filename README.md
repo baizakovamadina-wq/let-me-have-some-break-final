@@ -13,7 +13,6 @@
 
 This is my final project for Data-Intensive Application Development. I wanted to build something based on a real business process, so I chose employee vacation management. The idea is simple: instead of keeping track of vacation days and approvals manually, employees can submit requests and see what happens to them in one application.
 
-The interesting part for me was making four separate services work together without sharing one database.
 
 ### How a vacation request works
 
@@ -143,72 +142,6 @@ I sent 100 GET requests using five parallel workers on my local machine. All 100
 | Calendar | 20 | 22.35 | 8 | 184 |
 | Notifications | 20 | 20.35 | 8 | 154 |
 
-This is a small local test, not a production-scale benchmark.
-
-## How to run it
-
-You need Java 21, Docker Desktop, Git and PowerShell. Run the commands from the project root.
-
-**1. Start PostgreSQL and Kafka, and initialize the topics.**
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/start-infrastructure.ps1
-docker compose ps
-```
-
-**2. Build the project.**
-
-```powershell
-.\mvnw.cmd clean package
-```
-
-**3. Start each service in a separate terminal.**
-
-```powershell
-.\mvnw.cmd -pl vacation-request-service spring-boot:run
-.\mvnw.cmd -pl vacation-balance-service spring-boot:run
-.\mvnw.cmd -pl absence-calendar-service spring-boot:run
-.\mvnw.cmd -pl notification-service spring-boot:run
-```
-
-**4. Create indexes after Hibernate initializes the tables.**
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/create-indexes.ps1
-```
-
-For an empty database, optionally create demo employees:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/seed-employees.ps1
-```
-
-**5. Open the application:** [http://localhost:8081](http://localhost:8081)
-
-To inspect the infrastructure:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/check-system.ps1
-```
-
-The SQL schema exports in `database/schemas/` contain structures, not employee data. The database credentials are for local development only.
-
-<details>
-<summary>Main API endpoints</summary>
-
-| Method | Endpoint | Port |
-|---|---|---:|
-| GET / POST | `/api/employees` | 8081 |
-| GET / POST | `/api/applications` | 8081 |
-| POST | `/api/applications/{id}/decision` | 8081 |
-| GET | `/api/applications/{id}/history` | 8081 |
-| GET | `/api/balances/{employeeId}` | 8082 |
-| GET | `/api/balances/{employeeId}/reservations` | 8082 |
-| GET | `/api/balances/{employeeId}/transactions` | 8082 |
-| GET | `/api/calendar/entries` | 8083 |
-| GET | `/api/notifications` | 8084 |
-
-</details>
 
 ## What I would improve next
 
